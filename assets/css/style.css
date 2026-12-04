@@ -478,7 +478,7 @@ section{ position: relative; padding: clamp(90px, 12vw, 160px) 0; scroll-margin-
   align-items:center; justify-content:center;
   flex-direction:column; gap:5px;
 }
-.nav-toggle span{ width:18px; height:1px; background: var(--ink); transition: all .35s var(--ease-out); }
+.nav-toggle span{ width:18px; height:1px; background: var(--ink); transition: transform .35s var(--ease-out), opacity .35s var(--ease-out); }
 .nav-toggle.open span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
 .nav-toggle.open span:nth-child(2){ opacity:0; }
 .nav-toggle.open span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
@@ -630,7 +630,7 @@ main{ position: relative; z-index: 1; }
 }
 .scroll-cue .line{
   width:1px; height:46px;
-  background: linear-gradient(#22e5ff, transparent);
+  background: linear-gradient(var(--accent), transparent);
 }
 
 /* ================= PAGE HERO (About / Projects / Contact) ================= */
@@ -1197,13 +1197,18 @@ body.system-page .navbar:not(.solid){
   font-family: var(--font-mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
   color: var(--ink); border-radius:3px;
 }
-.cine-badge .ping{ width:7px; height:7px; border-radius:50%; background: var(--accent); animation: cinePing 1.7s cubic-bezier(0,0,.2,1) infinite; }
+/* A static dot by default — looping "ping" motion is reserved for .ping.live,
+   the one place (a project's LIVE status) where something genuinely is
+   ongoing. Animating every decorative eyebrow badge the same way as a true
+   live indicator dilutes what the motion actually signals. */
+.ping{ display:inline-block; vertical-align:middle; width:7px; height:7px; border-radius:50%; background: var(--accent); }
+.ping.live{ animation: cinePing 1.7s cubic-bezier(0,0,.2,1) infinite; }
 @keyframes cinePing{
   0%{ box-shadow:0 0 0 0 rgba(229,9,20,.7); }
   70%{ box-shadow:0 0 0 9px rgba(229,9,20,0); }
   100%{ box-shadow:0 0 0 0 rgba(229,9,20,0); }
 }
-@media (prefers-reduced-motion: reduce){ .cine-badge .ping{ animation:none; } }
+@media (prefers-reduced-motion: reduce){ .ping.live{ animation:none; } }
 .cine-badge .accent{ color: var(--accent-bright); font-weight:700; }
 .cine-badge .dim{ color: var(--ink-faint); }
 .cine-badge .sep{ color: rgba(255,255,255,.25); }
@@ -1300,7 +1305,7 @@ body.system-page .navbar:not(.solid){
 .cine-btn-play, .cine-btn-ghost{
   display:inline-flex; align-items:center; gap:.6em;
   padding: 1em 1.8em; font-family:var(--font-mono); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
-  border-radius:3px; transition: all .3s ease;
+  border-radius:3px; transition: background-color .3s ease, color .3s ease, transform .3s ease;
 }
 .cine-btn-play{ background:#fff; color:#050505; box-shadow: 0 10px 35px rgba(255,255,255,.2); }
 .cine-btn-play:hover{ background: var(--accent); color:#fff; transform: translateY(-2px); }
@@ -1478,7 +1483,7 @@ body.system-page .navbar:not(.solid){
 .cine-final-links a{
   font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
   padding:.8em 1.4em; border:1px solid rgba(255,255,255,.18); border-radius:3px; color:rgba(255,255,255,.85);
-  transition: all .3s ease;
+  transition: border-color .3s ease, color .3s ease, background-color .3s ease;
 }
 .cine-final-links a:hover{ border-color: var(--accent); color: var(--accent-bright); background: rgba(229,9,20,.08); }
 .cine-final-links a.primary{ background:#fff; color:#050505; border-color:#fff; }

@@ -253,7 +253,7 @@
             <div class="cine-episode-top">
               <span class="cine-episode-tag">S01 E0${i + 1}</span>
               <div class="right">
-                <span class="cine-episode-status">${exp && exp.current ? 'LIVE' : 'COMPLETE'}</span>
+                <span class="cine-episode-status">${exp && exp.current ? '<span class="ping live"></span> LIVE' : 'COMPLETE'}</span>
                 <span class="cine-episode-hd">HD</span>
               </div>
             </div>
